@@ -7,7 +7,7 @@ Free, open-access first aid education (FOAMed) for **lay rescuers who can't atte
 
 ## 2. Hard rules — never violate
 
-1. **EMT-B scope ceiling.** Nothing above it, ever: no invasive procedures, no traction splints, no reductions, no prescription meds beyond epi auto-injector assist and OTC. Above-scope skills may be *mentioned* only as "what EMS will do," clearly fenced.
+1. **EMT-B scope ceiling.** Nothing above it, ever: no invasive procedures, no traction splints, no reductions, no prescription meds beyond epi auto-injector assist, the patient's own inhaler, and OTC (nitroglycerin is not a WFA skill). Above-scope skills may be *mentioned* only as "what EMS will do," clearly fenced.
 2. **No certification language.** The site issues a *record of completion*, never a "certification," "cert," or anything implying credential.
 3. **No day-based structure.** No "Day 1." Lessons are self-paced units called **lessons** (never "modules").
 4. **The state machine owns medical ground truth.** In any sim, every clinical fact (vitals, injury, physiology trends, what an action reveals) lives in deterministic, in-repo, auditable code. An LLM — if ever added — only *voices* the patient and maps free text onto existing action ids. It never invents findings, never decides outcomes.
@@ -17,10 +17,11 @@ Free, open-access first aid education (FOAMed) for **lay rescuers who can't atte
 
 ## 3. Medical doctrine we teach (the canon)
 
-- **XABCDE** — severe hemorrhage first. Tourniquet-first for life-threatening extremity bleeds (no "try pressure for 10 minutes first"). No wound-elevation doctrine.
-- **CPR**: 100–120/min; if unresponsive and not breathing, start — no pulse check taught. Rescue breathing is a core skill *at this level*. Drowning: breaths first.
+- **XABCDE** — severe hemorrhage first. Tourniquet-first for life-threatening extremity bleeds (no "try pressure for 10 minutes first"). No wound-elevation doctrine. Direct pressure/packing stays first-line for non-life-threatening and junctional bleeding.
+- **Open chest wound**: leave it open or use a non-occlusive dressing — no occlusive, 3-sided, or "seal it" dressings. Position of comfort, watch breathing, emergent evacuation.
+- **CPR**: 100–120/min; if unresponsive and not breathing, start — no pulse check taught (pulse rate stays a vital sign on breathing patients; distal pulses stay in CSM). Rescue breaths are a core skill *at this level* — CPR is 30:2 with breaths, compression-only only if you can't or won't give them. Drowning and lightning: start with breaths. Breaths-only rescue breathing for a patient with a pulse needs a pulse check, so it's fenced as what EMS will do.
 - **Airway**: snoring/gurgling in an unresponsive patient = obstructed airway — position it (jaw thrust with spine concern, recovery position for the unresponsive breathing patient). Airway beats everything except severe bleeding.
-- **Spine**: high-energy mechanism → keep them still and ask the spine questions. **We never "clear" a spine at WFA level** — that word is banned. A distracting injury makes spine assessment unreliable — stay conservative. Move as one unit when you must move.
+- **Spine**: high-energy mechanism (a fall of more than ~10 ft / one story, lower for older adults or head-first landings; unsure = high energy) → keep them still and ask the spine questions. **We never "clear" a spine at WFA level** — that word is banned. A distracting injury makes spine assessment unreliable — stay conservative. Move as one unit when you must move. Airway beats spine: a lone rescuer who must leave, can't hold the airway, or has a vomiting patient rolls them onto their side, head and body in line as best they can.
 - **Helmets**: "does *this* helmet help or hurt *this* patient?" Removal is two-person, head in line, and optional for an alert patient with a clear airway.
 - **Splinting**: immobilize the **joints above and below**; pad it; no strap over the fracture site; check **CSM before and after**, re-check periodically; keep a toe/fingertip window visible; splint before moving.
 - **Hypothermia/packaging**: insulation **under** the patient matters most; vapor barrier; wrap torso *and* legs; cover the head; calories if fully alert. **Shivering that stops without rewarming is worsening, not improving.** Handle gently.
@@ -32,8 +33,8 @@ Free, open-access first aid education (FOAMed) for **lay rescuers who can't atte
 - **Diabetes**: sweaty/confused/altered known diabetic = give sugar if they can swallow, recheck ~15 min. Unresponsive = nothing by mouth — evacuate.
 - **Bites/stings**: stinger out fast — speed over method. Snakebite: mark the swelling edge with time, immobilize, jewelry off, evacuate — **no cut, no suck, no tourniquet, no ice, don't chase the snake**. Every snakebite evacuates now.
 - **Lightning**: get everyone off the ridge; **reverse triage** — the pulseless, not-breathing patient is the salvageable one (respiratory arrest outlasts cardiac); the screaming patient can wait.
-- **Evacuation**: the evac decision *is* the medicine. Exhaust communication before you spend people. Send **two** messengers, never one alone, with a **written note** (location, patient, status, needs); never leave a patient alone if avoidable. Hope is not an evacuation plan.
-- **Assessment habits**: scene safety before approach — you don't go until it's safe, one patient never becomes two; consent + introduction; gloves before contact; SAMPLE/OPQRST; **serial vitals — one set is a snapshot, two are a trend, the trend is the truth**. Small sips of water are fine for an alert, stable patient facing a long wait.
+- **Evacuation**: the evac decision *is* the medicine. Exhaust communication before you spend people. Send **two** messengers, never one alone, with a **written note** (location, patient, status, needs); never leave a patient alone if avoidable. Hope is not an evacuation plan. Three tiers, same words everywhere: **Emergent** (life threat now or soon — fastest evac, call for rescue), **Urgent** (hospital within hours, not minutes), **Non-urgent** (can walk out with a plan). Altered mental status your fix doesn't fully reverse = emergent evac.
+- **Assessment habits**: scene safety before approach — you don't go until it's safe, one patient never becomes two; consent + introduction; gloves before contact; SAMPLE/OPQRST; **serial vitals — one set is a snapshot, two are a trend, the trend is the truth**. Small sips of water are fine for an alert, stable patient facing a long wait. Otherwise food/drink only if fully alert and swallowing normally (exception: sugar for a confused diabetic who can swallow); unresponsive = nothing by mouth. CSM = Circulation, Sensation, Motion. AVPU, not GCS.
 
 ## 4. Voice & writing rules
 

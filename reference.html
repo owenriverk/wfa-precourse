@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Wilderness First Aid — free online course">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Wilderness First Aid Field Reference Card","description":"A printable two-page field card: scene size-up, XABCDE, SAMPLE and OPQRST, normal adult vitals, evacuation urgency, and a fillable SOAP note form to hand to rescuers.","url":"https://openwfa.com/reference","learningResourceType":"Reference card","educationalLevel":"Beginner","isAccessibleForFree":true,"inLanguage":"en","teaches":["Size up the scene for hazards and get gloves on before you touch anyone","Work XABCDE in order, with severe bleeding handled before anything else","Take a SAMPLE history and an OPQRST pain history","Read AVPU and serial vital signs so the trend drives the decision, not one snapshot","Sort evacuation urgency into urgent, non-urgent, or self-evacuate","Write a SOAP note and give a MIST report when you call for help"],"isPartOf":{"@type":"Course","name":"Wilderness First Aid — Free Online Course","url":"https://openwfa.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Wilderness First Aid Field Reference Card","description":"A printable two-page field card: scene size-up, XABCDE, SAMPLE and OPQRST, normal adult vitals, evacuation urgency, and a fillable SOAP note form to hand to rescuers.","url":"https://openwfa.com/reference","learningResourceType":"Reference card","educationalLevel":"Beginner","isAccessibleForFree":true,"inLanguage":"en","teaches":["Size up the scene for hazards and get gloves on before you touch anyone","Work XABCDE in order, with severe bleeding handled before anything else","Take a SAMPLE history and an OPQRST pain history","Read AVPU and serial vital signs so the trend drives the decision, not one snapshot","Sort evacuation urgency into emergent, urgent, or non-urgent","Write a SOAP note and give a MIST report when you call for help"],"isPartOf":{"@type":"Course","name":"Wilderness First Aid — Free Online Course","url":"https://openwfa.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wilderness First Aid","item":"https://openwfa.com/"},{"@type":"ListItem","position":2,"name":"Field reference card","item":"https://openwfa.com/reference"}]}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -37,9 +37,15 @@
   .ref-box p { font-size: 0.88em; margin: 0 0 6px; }
   .ref-danger { border-color: var(--danger); }
   .ref-danger h3 { color: var(--danger); }
+  .ref-box ul.dm-list { columns: 2; column-gap: 20px; }
+  .dm-list li { break-inside: avoid; }
+  @media (max-width: 680px) { .ref-box ul.dm-list { columns: 1; } }
   .mn-rows { display: grid; gap: 2px; font-size: 0.88em; }
   .mn-rows .r { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
   .mn-rows .l { font-weight: 800; color: var(--primary); }
+  .mn-rows.cols { grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 12px; }
+  .mn-rows.cols.r3 { grid-template-rows: repeat(3, auto); }
+  .mn-rows.cols.r2 { grid-template-rows: repeat(2, auto); }
   .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 0.85em; text-align: center; }
   .tri > div { border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 6px; }
   .tri strong { display: block; color: var(--primary); margin-bottom: 2px; }
@@ -60,8 +66,8 @@
   @media (max-width: 680px) { .ref-grid { grid-template-columns: 1fr; } }
 
   @media print {
-    @page { margin: 10mm; }
-    body { font-size: 8.9pt; background: #fff; line-height: 1.45; }
+    @page { margin: 8mm 10mm; }
+    body { font-size: 8.9pt; background: #fff; line-height: 1.38; }
     .site-nav, .site-footer, .no-print, .lesson-head { display: none !important; }
     .ref-main { max-width: 100%; padding: 0; }
     .sheet { border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; }
@@ -76,7 +82,9 @@
     .mn-rows { gap: 1px; }
     .tri > div { padding: 4px 4px; }
     .checks { gap: 3px 12px; }
+    .vitals-mini th, .vitals-mini td { padding: 2px 6px; }
     .write-line { height: 18px; }
+    .ref-foot { margin-top: 6px; padding-top: 4px; }
     .form-grid th, .form-grid td { height: 22px; }
     .ref-box, .tri > div, .vitals-mini th, .form-grid th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
@@ -101,7 +109,7 @@
   <div class="wrap">
     <div class="eyebrow"><span>Field reference</span><span class="dot">2 printable pages</span></div>
     <h1>Field Reference Card</h1>
-    <p class="lead">Print it, fold it, and keep it with your first aid kit: the assessment sequence and mnemonics on page 1, a fillable patient SOAP form on page 2. Best printed double-sided.</p>
+    <p class="lead">Print it, fold it, and keep it with your first aid kit. The assessment sequence and mnemonics are on page 1, and page 2 is a fillable patient SOAP form. Print it double-sided if you can.</p>
     <p style="margin-top:16px;"><button class="btn no-print" type="button" onclick="window.print()">🖨 Print the card</button></p>
   </div>
 </header>
@@ -120,10 +128,10 @@
       <div class="ref-box ref-danger span2">
         <h3>1 · Scene size-up — before you approach <span class="sub">(you are priority #1)</span></h3>
         <ul>
-          <li><strong>Hazards:</strong> what hurt them can hurt you — rockfall, water, traffic, weather, animals. Don't become patient #2.</li>
+          <li><strong>Hazards:</strong> rockfall, water, traffic, weather, animals. What hurt them can hurt you. Don't become patient #2.</li>
           <li><strong>Gloves on</strong> (Standard Precautions): treat all blood and body fluids as infectious.</li>
-          <li><strong>How many patients?</strong> Loudest is rarely sickest — quiet patients first.</li>
-          <li><strong>Mechanism of injury:</strong> high energy (fall &gt;3× height, vehicle, diving) = suspect hidden injury.</li>
+          <li><strong>How many patients?</strong> Loudest is rarely sickest, so check the quiet ones early. Severe bleeding still goes first (X), screaming or not.</li>
+          <li><strong>Mechanism of injury:</strong> high energy = suspect hidden injury. Vehicle, diving, or a fall of more than about 10 feet (roughly one story, or about twice their height), lower for older adults or anyone who lands on their head. Unsure? Treat it as high energy.</li>
           <li><strong>Consent:</strong> ask a responsive adult; unresponsive = implied consent.</li>
         </ul>
       </div>
@@ -135,35 +143,49 @@
           <div><strong>Breathing</strong>Effort? Noise? Position to breathe?</div>
           <div><strong>Skin</strong>Pink? Pale, mottled, blue?</div>
         </div>
-        <p style="margin-top:8px;">Any side abnormal → treat as <strong>sick</strong>: move fast to the primary survey.</p>
+        <p style="margin-top:8px;">Any side abnormal → treat as <strong>sick</strong> and go straight to the primary survey.</p>
       </div>
 
       <div class="ref-box">
         <h3>AVPU <span class="sub">— level of responsiveness</span></h3>
-        <div class="mn-rows">
+        <div class="mn-rows cols r2">
           <div class="r"><span class="l">A</span><span>Alert — awake, oriented</span></div>
           <div class="r"><span class="l">V</span><span>Responds to <strong>Voice</strong></span></div>
           <div class="r"><span class="l">P</span><span>Responds to <strong>Pain</strong> only</span></div>
           <div class="r"><span class="l">U</span><span>Unresponsive</span></div>
         </div>
-        <p style="margin-top:6px;">V, P, or U — or any decline — is a red flag. Recheck often; the <em>trend</em> matters most.</p>
+        <p style="margin-top:6px;">V, P, U, or any decline is a red flag. Recheck often and watch the <em>trend</em>.</p>
       </div>
 
       <div class="ref-box ref-danger span2">
         <h3>3 · XABCDE primary survey <span class="sub">— find and fix life threats, in order</span></h3>
         <div class="mn-rows">
-          <div class="r"><span class="l">X</span><span><strong>Exsanguinating hemorrhage</strong> — severe bleeding first: direct pressure; tourniquet for limb bleeding that pressure can't control.</span></div>
-          <div class="r"><span class="l">A</span><span><strong>Airway</strong> — open and clear it (jaw thrust if spine concern). Talking = open airway.</span></div>
-          <div class="r"><span class="l">B</span><span><strong>Breathing</strong> — look, listen, feel. Not breathing normally → begin CPR/rescue breathing per your training.</span></div>
-          <div class="r"><span class="l">C</span><span><strong>Circulation</strong> — pulse rate and quality, skin color/temp/moisture, treat for shock (keep flat, keep warm).</span></div>
+          <div class="r"><span class="l">X</span><span><strong>Exsanguinating hemorrhage</strong> — severe bleeding first. Spurting, pooling, or soaking-through limb bleeding: <strong>tourniquet now</strong>, high and tight, no pressure trial; note the time. Other bleeding, and groin/armpit wounds a tourniquet can't reach: firm direct pressure, pack the wound.</span></div>
+          <div class="r"><span class="l">A</span><span><strong>Airway</strong> — open and clear it (jaw thrust if spine concern). Talking = open airway. Snoring or gurgling = blocked, so reposition. Unresponsive but breathing, no spine concern → recovery position (on their side). With spine concern, hold the head and jaw-thrust if you can stay; if you must leave, can't hold the airway, or they vomit, roll them onto their side, head and body in line. Airway wins.</span></div>
+          <div class="r"><span class="l">B</span><span><strong>Breathing</strong> — look, listen, feel. Unresponsive and not breathing (or only gasping) → <strong>start CPR now</strong>, no pulse check: 100–120/min, 30:2. Drowning or lightning: 2 rescue breaths first.</span></div>
+          <div class="r"><span class="l">C</span><span><strong>Circulation</strong> — pulse rate and quality, skin color/temp/moisture, treat for shock (flat, insulate underneath, keep warm).</span></div>
           <div class="r"><span class="l">D</span><span><strong>Disability</strong> — AVPU, pupils, protect the spine if the mechanism suggests injury.</span></div>
           <div class="r"><span class="l">E</span><span><strong>Expose / Environment</strong> — expose to examine injuries, then protect from heat/cold. Hypothermia worsens everything.</span></div>
         </div>
       </div>
 
+      <div class="ref-box ref-danger span2">
+        <h3>Don't-miss treatments <span class="sub">— the ones that change the outcome</span></h3>
+        <ul class="dm-list">
+          <li><strong>Life-threatening limb bleed:</strong> tourniquet right away, high and tight; note the time.</li>
+          <li><strong>Unresponsive, not breathing (or only gasping):</strong> CPR now, 30:2, no pulse check. Drowning: breaths first.</li>
+          <li><strong>Anaphylaxis:</strong> epi first and early (adult auto-injector 0.3 mg); second dose at 5–15 min if not improving.</li>
+          <li><strong>Heat + altered mental status:</strong> heat stroke. Cool first with whatever you have, right where you are, then evacuate.</li>
+          <li><strong>Hypothermia:</strong> insulate underneath, wrap torso and legs, cover the head, handle gently.</li>
+          <li><strong>Confused known diabetic who can swallow:</strong> sugar, recheck in ~15 min. Unresponsive: nothing by mouth.</li>
+          <li><strong>Crushing chest pain:</strong> stop all exertion, sit them down, aspirin (chewed) if no allergy; call early.</li>
+          <li><strong>Snakebite:</strong> mark the swelling edge + time, immobilize, evacuate. No cut, no suck, no tourniquet, no ice.</li>
+        </ul>
+      </div>
+
       <div class="ref-box">
         <h3>SAMPLE <span class="sub">— history</span></h3>
-        <div class="mn-rows">
+        <div class="mn-rows cols r3">
           <div class="r"><span class="l">S</span><span>Signs &amp; symptoms</span></div>
           <div class="r"><span class="l">A</span><span>Allergies</span></div>
           <div class="r"><span class="l">M</span><span>Medications</span></div>
@@ -175,12 +197,12 @@
 
       <div class="ref-box">
         <h3>OPQRST <span class="sub">— pain / complaint</span></h3>
-        <div class="mn-rows">
-          <div class="r"><span class="l">O</span><span>Onset — sudden or gradual?</span></div>
-          <div class="r"><span class="l">P</span><span>Provocation — better/worse?</span></div>
-          <div class="r"><span class="l">Q</span><span>Quality — sharp, dull, crampy?</span></div>
-          <div class="r"><span class="l">R</span><span>Radiation — does it travel?</span></div>
-          <div class="r"><span class="l">S</span><span>Severity — 0–10 now vs. before</span></div>
+        <div class="mn-rows cols r3">
+          <div class="r"><span class="l">O</span><span>Onset — sudden or slow?</span></div>
+          <div class="r"><span class="l">P</span><span>Provokes — better/worse?</span></div>
+          <div class="r"><span class="l">Q</span><span>Quality — sharp, dull?</span></div>
+          <div class="r"><span class="l">R</span><span>Radiates — where to?</span></div>
+          <div class="r"><span class="l">S</span><span>Severity — 0–10 vs. before</span></div>
           <div class="r"><span class="l">T</span><span>Time — when did it start?</span></div>
         </div>
       </div>
@@ -188,14 +210,14 @@
       <div class="ref-box">
         <h3>Head-to-toe exam <span class="sub">— DCAP-BTLS, feel for:</span></h3>
         <p><strong>D</strong>eformity · <strong>C</strong>ontusions · <strong>A</strong>brasions · <strong>P</strong>unctures · <strong>B</strong>urns · <strong>T</strong>enderness · <strong>L</strong>acerations · <strong>S</strong>welling</p>
-        <p>Compare side to side. Check CSM (circulation, sensation, movement) beyond every injured limb — before and after splinting.</p>
+        <p>Compare side to side. Check CSM (circulation, sensation, motion) beyond every injured limb, before and after splinting.</p>
       </div>
 
       <div class="ref-box">
         <h3>Normal adult vitals</h3>
         <table class="vitals-mini">
           <tr><th>Pulse</th><td>60–100/min <span style="color:var(--text-muted)">(count 15 s × 4)</span></td></tr>
-          <tr><th>Breathing</th><td>12–20/min <span style="color:var(--text-muted)">(count 60 s)</span></td></tr>
+          <tr><th>Breathing</th><td>12–20/min <span style="color:var(--text-muted)">(60 s)</span> · &gt;20 fast · &lt;10 or &gt;30 red flag</td></tr>
           <tr><th>Skin</th><td>Pink, warm, dry · cap refill &lt; 2 s</td></tr>
           <tr><th>Recheck</th><td>Stable q15 min · unstable q5 min</td></tr>
         </table>
@@ -204,9 +226,9 @@
       <div class="ref-box ref-danger span2">
         <h3>Evacuation urgency <span class="sub">— judge the trend, not just the snapshot</span></h3>
         <ul>
-          <li><strong>URGENT (within hours):</strong> life threats · deteriorating patient · altered mental status · shock signs · spine injury · severe hypothermia or heat stroke · suspected heart attack/stroke · anaphylaxis · open fractures. <strong>Activate rescue immediately.</strong></li>
-          <li><strong>NON-URGENT (12–24 h):</strong> stable closed fractures · early infection · controlled bleeding · wounds needing closure. Litter or assisted walk.</li>
-          <li><strong>SELF-EVACUATE / STAY:</strong> minor sprains (can bear weight) · superficial wounds · fatigue. Know the red flags that change the plan.</li>
+          <li><strong>EMERGENT (fastest possible):</strong> a life threat now or likely soon: uncontrolled or suspected internal bleeding · shock · declining or altered mental status that doesn't reverse · anaphylaxis, even after epi (it can rebound) · heat stroke · severe hypothermia · chest pain · stroke · breathing trouble that isn't resolving · spine injury with deficits. <strong>Call for rescue now</strong> (helicopter if available).</li>
+          <li><strong>URGENT (hospital within hours, not minutes):</strong> open fracture · closed long-bone fracture · ankle fracture they can't bear weight on · spine mechanism with an unreliable exam, no deficits · dislocation · infected wound that's spreading · any snakebite: evacuate now (emergent if symptoms). Move steadily; don't take big risks.</li>
+          <li><strong>NON-URGENT:</strong> can walk out or finish the day with a plan: ankle sprain they can walk on · minor wounds. Know the red flags.</li>
         </ul>
       </div>
 
@@ -264,7 +286,7 @@
 
       <div class="ref-box">
         <h3>P · Plan <span class="sub">— treatment + evacuation</span></h3>
-        <div class="checks" style="margin-bottom:6px;"><span>Urgent</span><span>Non-urgent</span><span>Self-evac / stay</span></div>
+        <div class="checks" style="margin-bottom:6px;"><span>Emergent</span><span>Urgent</span><span>Non-urgent</span></div>
         <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
       </div>
 
@@ -286,7 +308,7 @@
     </div>
   </section>
 
-  <p class="no-print" style="margin: 8px 0 0;"><a href="/">&larr; Back to the course</a> · Full detail lives in <a href="lessons/02_Patient_Assessment">Lesson 2: Patient Assessment</a> and <a href="lessons/13_Evacuation">Lesson 13: Evacuation</a>. The <a href="curriculum">course syllabus</a> shows every lesson standing behind this card.</p>
+  <p class="no-print" style="margin: 8px 0 0;"><a href="/">&larr; Back to the course</a> · Full detail lives in <a href="lessons/02_Patient_Assessment">Lesson 2: Patient Assessment</a> and <a href="lessons/13_Evacuation">Lesson 13: Evacuation</a>. The <a href="curriculum">course syllabus</a> lists every lesson.</p>
 </main>
 
 <footer class="site-footer">
